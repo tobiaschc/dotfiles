@@ -1,5 +1,5 @@
 # Secrets
-[ -f "$HOME/.config/.env" ] && source "$HOME/.config/.env"
+[ -f "$HOME/.config/.env" ] && { set -a; source "$HOME/.config/.env"; set +a; }
 
 # Deduplicate PATH entries while preserving order.
 typeset -U path PATH
