@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — dotfiles installer (Linux only: Arch Linux, Ubuntu/Debian)
+# install.sh — dotfiles installer (Arch Linux, Ubuntu/Debian, macOS via Homebrew)
 #
 # Usage:
 #   ./install.sh                    # interactive
@@ -48,10 +48,11 @@ confirm() {
 }
 
 # ---------------------------------------------------------------------------
-# Guard: this repo targets Linux only, never run pyenv/etc. as root
+# Guard: supported platforms, never run pyenv/etc. as root
 # ---------------------------------------------------------------------------
-if [[ "$(uname)" != "Linux" ]]; then
-  err "This install.sh only supports Linux (Arch Linux, Ubuntu/Debian). Detected: $(uname)"
+OS="$(uname)"
+if [[ "$OS" != "Linux" && "$OS" != "Darwin" ]]; then
+  err "This install.sh only supports Linux (Arch Linux, Ubuntu/Debian) and macOS. Detected: $OS"
   exit 1
 fi
 
@@ -66,7 +67,13 @@ fi
 # Detect distro
 # ---------------------------------------------------------------------------
 DISTRO=""
-if command -v pacman >/dev/null 2>&1; then
+if [[ "$OS" == "Darwin" ]]; then
+  DISTRO="macos"
+  if ! command -v brew >/dev/null 2>&1; then
+    err "Homebrew is required on macOS. Install it from https://brew.sh and re-run."
+    exit 1
+  fi
+elif command -v pacman >/dev/null 2>&1; then
   DISTRO="arch"
 elif command -v apt-get >/dev/null 2>&1; then
   DISTRO="debian"
@@ -102,6 +109,11 @@ as_root() {
   fi
 }
 
+# Homebrew never needs sudo
+if [[ "$DISTRO" == "macos" ]]; then
+  HAVE_SUDO=1
+fi
+
 if [[ "$HAVE_SUDO" -eq 0 && "$SKIP_PACKAGES" -eq 0 ]]; then
   warn "No sudo available. Package installation will be skipped."
   warn "Ask an administrator to run: usermod -aG sudo \$(whoami)  (Debian/Ubuntu)"
@@ -124,6 +136,11 @@ REQUIRED_PKGS_DEBIAN=(git stow zsh)
 OPTIONAL_PKGS_ARCH=(fzf ripgrep bat eza zoxide neovim lazygit github-cli zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
 OPTIONAL_PKGS_DEBIAN=(fzf ripgrep bat eza zoxide lazygit gh zsh-autosuggestions zsh-syntax-highlighting)
 
+# macOS (Homebrew). ripgrep/fd are needed by Telescope, tree-sitter-cli and uv
+# by the Neovim treesitter parsers (jinja) and :JinjaPreview.
+REQUIRED_PKGS_MACOS=(git stow zsh)
+OPTIONAL_PKGS_MACOS=(neovim fzf ripgrep fd bat eza zoxide lazygit gh starship pyenv uv tree-sitter-cli zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
+
 install_packages() {
   if [[ "$SKIP_PACKAGES" -eq 1 ]]; then
     log "Skipping package installation (--skip-packages or no sudo)."
@@ -131,6 +148,13 @@ install_packages() {
   fi
 
   case "$DISTRO" in
+    macos)
+      log "Installing required packages: ${REQUIRED_PKGS_MACOS[*]}"
+      brew install "${REQUIRED_PKGS_MACOS[@]}" || true
+      if confirm "Install optional packages too? (${OPTIONAL_PKGS_MACOS[*]})"; then
+        brew install "${OPTIONAL_PKGS_MACOS[@]}" || true
+      fi
+      ;;
     arch)
       log "Installing required packages: ${REQUIRED_PKGS_ARCH[*]}"
       as_root pacman -Sy --needed --noconfirm "${REQUIRED_PKGS_ARCH[@]}" || true
@@ -193,11 +217,13 @@ fix_debian_bat_symlink() {
 # distro's default repos — always install via their official scripts.
 install_starship() {
   command -v starship >/dev/null 2>&1 && { log "starship already installed."; return; }
+  [[ "$DISTRO" == "macos" ]] && return 0  # installed via Homebrew above
   confirm "Install starship prompt (official install script)?" || return 0
   curl -sS https://starship.rs/install.sh | sh -s -- --yes
 }
 
 install_pyenv() {
+  [[ "$DISTRO" == "macos" ]] && return 0  # installed via Homebrew above
   [[ -d "$HOME/.pyenv" ]] && { log "pyenv already installed at ~/.pyenv."; return; }
   confirm "Install pyenv (official install script)?" || return 0
   # Never run this as root — it must land in the real user's $HOME.
@@ -273,13 +299,12 @@ setup_zdotdir() {
 # Stow
 # ---------------------------------------------------------------------------
 stow_dotfiles() {
-  # aerospace/ is macOS-only tiling WM config; this installer is Linux-only,
-  # so it is excluded from the stow set entirely.
+  # aerospace/ is macOS-only tiling WM config; skip it on Linux.
   local packages=()
   for dir in "$DOTFILES_DIR"/*/; do
     local name
     name="$(basename "$dir")"
-    [[ "$name" == "aerospace" ]] && continue
+    [[ "$name" == "aerospace" && "$DISTRO" != "macos" ]] && continue
     packages+=("$name")
   done
 
