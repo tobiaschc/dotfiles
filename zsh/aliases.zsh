@@ -15,7 +15,7 @@ alias mv='mv -i'
 alias rm='rm -i'
 
 # zhs config
-alias reload-zsh='source ${ZDOTDIR:-$HOME}/.zshrc'
+alias reload-zsh='exec zsh'
 alias edit-zsh='nvim ${ZDOTDIR:-$HOME}/.zshrc'
 
 # Stow

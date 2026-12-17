@@ -47,11 +47,30 @@ export FZF_CTRL_T_OPTS="
   --bind 'ctrl-/:change-preview-window(down|hidden|)'"
 export FZF_DEFAULT_COMMAND='rg --hidden -l ""' # Include hidden files
 
-# fzf-tab - replace zsh completion menu with fzf
+# Tab on typed text: fuzzy-search history commands that START with the typed
+# text (query prefilled). Falls back to normal completion when the line is
+# empty, ends in a space, or nothing in history matches.
 autoload -Uz compinit && compinit
-if [[ -f "${ZSH_PLUGINS_DIR}/fzf-tab/fzf-tab.plugin.zsh" ]]; then
-  source "${ZSH_PLUGINS_DIR}/fzf-tab/fzf-tab.plugin.zsh"
-fi
+fzf-history-tab() {
+  if [[ -z "$BUFFER" || "$BUFFER" == *[[:space:]] ]] || ! command -v fzf >/dev/null 2>&1; then
+    zle expand-or-complete
+    return
+  fi
+  local matches selected
+  matches=$(fc -lnr 1 | sed 's/^[[:space:]]*//' | awk -v p="$BUFFER" '!seen[$0]++ && index($0, p) == 1')
+  if [[ -z "$matches" ]]; then
+    zle expand-or-complete
+    return
+  fi
+  selected=$(print -r -- "$matches" | fzf --exact --no-sort --height 40% --reverse --query "$BUFFER")
+  if [[ -n "$selected" ]]; then
+    BUFFER="$selected"
+    CURSOR=${#BUFFER}
+  fi
+  zle reset-prompt
+}
+zle -N fzf-history-tab
+bindkey '^I' fzf-history-tab
 
 # Activate syntax highlighting
 if [[ -f "${ZSH_PLUGINS_DIR}/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then

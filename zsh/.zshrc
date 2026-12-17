@@ -6,6 +6,8 @@ HISTDUP=erase
 HISTORY_SUBSTRING_SEARCH_PREFIXED=true
 bindkey "${terminfo[kcuu1]}" history-substring-search-up
 bindkey "${terminfo[kcud1]}" history-substring-search-down
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
 
 # Command line navigation (reliable across terminals)
 bindkey '^A' beginning-of-line
