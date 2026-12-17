@@ -325,13 +325,6 @@
                   "content": {
                     "tab": "active",
                     "pane": {
-                      "header": {
-                        "content": {
-                          "mod": "sheet-pane"
-                        },
-                        "height": 32,
-                        "program_background": true
-                      },
                       "background": "background",
                       "border": {
                         "width": 1,
@@ -433,13 +426,13 @@
   ],
   "background": "chrome",
   "terminal_padding": [
-    6,
+    0,
     18
   ],
   "titlebar": "none",
   "traffic_lights": [
-    12,
-    16
+    -100,
+    -100
   ],
   "preview": "mods/sheet-tabs/preview.svg"
 }
