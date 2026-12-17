@@ -14,10 +14,6 @@ return {
   opts = {
     workspaces = {
       {
-        name = 'punk-records',
-        path = '~/Documents/obsidian_vaults/punk-records-vault',
-      },
-      {
         name = 'amadeus',
         path = '~/Documents/obsidian_vaults/amadeus-vault',
       },

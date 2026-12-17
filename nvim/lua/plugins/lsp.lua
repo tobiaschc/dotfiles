@@ -200,6 +200,7 @@ return {
       yamlls = {},
       bashls = {},
       dockerls = {},
+      jinja_lsp = {},
       docker_compose_language_service = {},
       -- tailwindcss = {},
       -- graphql = {},

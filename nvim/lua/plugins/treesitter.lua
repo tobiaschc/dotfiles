@@ -30,6 +30,8 @@ return { -- Highlight, edit, and navigate code
       'tsx',
       'css',
       'html',
+      'jinja',
+      'jinja_inline',
     }
 
     require('nvim-treesitter').setup {

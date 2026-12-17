@@ -40,6 +40,7 @@ require('lazy').setup {
   require 'themes.matteblack',
   require 'plugins.lualine',
   require 'plugins.treesitter',
+  require 'plugins.jinja',
   require 'plugins.telescope',
   require 'plugins.lsp',
   require 'plugins.autocompletion',
@@ -54,6 +55,7 @@ require('lazy').setup {
   -- require 'plugins.debug',
   require 'plugins.lsp_signature',
   require 'plugins.markdown',
+  require 'plugins.ipynb',
   require 'plugins.octo',
   require 'plugins.obsidian',
 }
