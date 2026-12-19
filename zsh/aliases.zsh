@@ -53,6 +53,7 @@ alias gcan='git commit --amend --no-edit'
 # Folders
 alias doc='cd $HOME/Documents'
 alias dow='cd $HOME/Downloads'
+alias dot='cd $HOME/dotfiles'
 
 # Eza, better ls
 alias ls='eza -lh --group-directories-first --icons=auto'

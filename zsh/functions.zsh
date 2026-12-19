@@ -50,3 +50,40 @@ wtfork() {
   git config "branch.${n}.merge" "refs/heads/${2}"
   wt switch "$n"
 }
+
+# wtbranch - worktree for any branch of this repo (local, origin or upstream): wtbranch BRANCH
+# fetches only that branch if it isn't local yet, then opens it with worktrunk
+wtbranch() {
+  local b="$1" r
+  [[ -z "$b" ]] && { print -u2 "usage: wtbranch BRANCH"; return 1; }
+  if ! git show-ref --verify --quiet "refs/heads/$b"; then
+    for r in origin upstream; do
+      git ls-remote --exit-code --heads "$r" "$b" > /dev/null 2>&1 || continue
+      git fetch "$r" "+refs/heads/${b}:refs/remotes/${r}/${b}" && git branch "$b" "${r}/${b}" || return 1
+      # upstream only maps main in its refspec, so set tracking explicitly
+      git config "branch.${b}.remote" "$r" && git config "branch.${b}.merge" "refs/heads/${b}"
+      break
+    done
+    git show-ref --verify --quiet "refs/heads/$b" || { print -u2 "wtbranch: '$b' not found in origin or upstream"; return 1; }
+  fi
+  wt switch "$b"
+}
+
+# ado-setup-fork - bare-clone an Azure DevOps fork (origin), add the official repo as upstream and create the main worktree: ado-setup-fork REPO
+ado-setup-fork() {
+  local repo="$1"
+  local base="git@ssh.dev.azure.com:v3/AmadeusBigDataPlatform/IaC"
+  local fork_user="tobias.chavarria"
+  [[ -z "$repo" ]] && { print -u2 "usage: ado-setup-fork REPO"; return 1; }
+  [[ -e "$repo" ]] && { print -u2 "ado-setup-fork: '$repo' already exists"; return 1; }
+
+  mkdir "$repo" && cd "$repo" || return 1
+  git clone --bare --no-tags "$base/$repo.$fork_user" .bare || { cd .. && rmdir "$repo"; return 1; }
+  echo "gitdir: ./.bare" > .git
+  git config --local remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+  git remote add --no-tags -t main upstream "$base/$repo"
+  git config --local push.autoSetupRemote true && git config --local branch.autoSetupMerge simple
+  git config --local user.name "Tobias Chavarria" && git config --local user.email "ptchavar@msp.amadeus.net"
+  git fetch origin && git fetch upstream || return 1
+  git worktree add main main && cd main
+}
