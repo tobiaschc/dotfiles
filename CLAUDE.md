@@ -72,7 +72,16 @@ Override files:
 
 ## OmniWM config (`omniwm/`)
 
-OmniWM (macOS tiling WM) config. Only user-owned files are tracked: `settings.luau` and `shell/shell.luau`. Since `~/.config/omniwm/` is a real directory, stow links these files individually; app-generated files (`*.d.luau`, `shell/default/`, `shell/.luaurc`) stay untracked outside the repo.
+OmniWM (macOS tiling WM) config. Only user-owned files are tracked:
+
+- `settings.luau` — settings, app rules, workspaces (also rewritten by the app's settings UI)
+- `init.luau` — scripted keybindings (new browser/terminal window, window cycling, split and stack toggles)
+- `shell/shell.luau` — bar theme and widget options
+- `shell/widgets/` — patched copies of stock bar widgets; they don't follow OmniWM updates
+
+Since `~/.config/omniwm/` is a real directory, stow links these individually; app-generated files (`*.d.luau`, `shell/default/`, `shell/.luaurc`) stay untracked outside the repo.
+
+`Cmd+Shift+B` opens Chrome. To use another browser on one machine, put its app name in the untracked `~/.config/omniwm/browser.local` (e.g. `Brave Browser`).
 
 ## Platform notes
 

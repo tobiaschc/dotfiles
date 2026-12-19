@@ -79,6 +79,17 @@ local settings: OmniWMSettings = {
             minHeight = 320,
             minWidth = 660,
         },
+        {
+            assignToWorkspace = "3",
+            assignToWorkspaceForAllWindows = true,
+            bundleId = "dev.herdr.app",
+            id = "3C0B7C52-5B0E-4E0B-9E53-6E1D0C6F7A11",
+        },
+        {
+            bundleId = "com.apple.finder",
+            id = "B7D2A6F3-1C48-4E59-9A0D-52E8C3F16B74",
+            layout = "float",
+        },
     },
     appTheming = {
         custom = {},
@@ -111,7 +122,7 @@ local settings: OmniWMSettings = {
             enabled = false,
             strength = 0.05,
         },
-        width = 5,
+        width = 2,
     },
     clipboard = {
         historyEnabled = false,
@@ -161,7 +172,7 @@ local settings: OmniWMSettings = {
             right = 0,
             top = 0,
         },
-        size = 16,
+        size = 5,
     },
     general = {
         animationSpeed = 1,
@@ -450,7 +461,7 @@ local settings: OmniWMSettings = {
             id = "switchWorkspace.previous",
         },
         {
-            binding = "Command+Left Arrow",
+            binding = "Option+Left Arrow",
             id = "focus.left",
         },
         {
@@ -462,11 +473,11 @@ local settings: OmniWMSettings = {
             id = "focus.up",
         },
         {
-            binding = "Command+Right Arrow",
+            binding = "Option+Right Arrow",
             id = "focus.right",
         },
         {
-            binding = "Option+Tab",
+            binding = "Unassigned",
             id = "focusPrevious",
         },
         {
@@ -1158,7 +1169,7 @@ local settings: OmniWMSettings = {
             id = "rescueOffscreenWindows",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+F",
             id = "toggleFocusedWindowFloating",
         },
         {
@@ -1252,7 +1263,7 @@ local settings: OmniWMSettings = {
         edgeGaps = false,
         edgePeekPercent = 0,
         fitToVisibleContainerCount = true,
-        infiniteLoop = false,
+        infiniteLoop = true,
         keepExistingWindowWidth = false,
         keepSizeOnUnstack = false,
         keepSizesOnDisplayMove = false,
@@ -1346,7 +1357,7 @@ local settings: OmniWMSettings = {
     windowSwitcher = {
         commandTab = "activeWorkspace",
         enabled = false,
-        optionTab = "allWorkspaces",
+        optionTab = "disabled",
         order = "omniLayout",
         scope = "allWorkspaces",
         showFooter = true,
@@ -1359,7 +1370,9 @@ local settings: OmniWMSettings = {
         deduplicateAppIcons = false,
         edgeReveal = true,
         enabled = true,
-        excludedBundleIDs = {},
+        excludedBundleIDs = {
+            "com.apple.finder",
+        },
         fullWidth = false,
         fullWidthIgnoresDock = false,
         fullWidthNotchMode = "rightOfNotch",
@@ -1368,6 +1381,7 @@ local settings: OmniWMSettings = {
         hideInNativeFullscreen = false,
         hoverPreviewsEnabled = true,
         iconOverrides = {},
+        inactiveIconOpacity = 0.85,
         notchActiveZoneWidth = 180,
         notchMode = "moveBelowMenuBar",
         notificationBadgeRefreshIntervalSeconds = 5,
@@ -1389,27 +1403,27 @@ local settings: OmniWMSettings = {
     },
     workspaces = {
         {
+            displayName = "main",
             id = "AD36F001-C57E-41A5-AC1D-DF5249D007F0",
-            layoutType = "default",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
             name = "1",
-            displayName = "main",
-        },
-        {
-            id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
-            layoutType = "dwindle",
-            monitorAssignment = {
-                type = "main",
-            },
-            name = "2",
-            displayName = "dev",
         },
         {
             displayName = "misc",
             id = "A35E3497-EF40-4202-8CB8-459C769FFC84",
-            layoutType = "default",
+            layoutType = "niri",
+            monitorAssignment = {
+                type = "main",
+            },
+            name = "2",
+        },
+        {
+            displayName = "dev",
+            id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
@@ -1418,7 +1432,7 @@ local settings: OmniWMSettings = {
         {
             displayName = "personal",
             id = "5EDA0B37-AB42-43B0-AD3A-91040B41C939",
-            layoutType = "default",
+            layoutType = "niri",
             monitorAssignment = {
                 type = "main",
             },
