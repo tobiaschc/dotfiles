@@ -70,9 +70,13 @@ Override files:
 
 `herdr/config.toml` is the config for herdr (a terminal multiplexer), styled to mirror the Omarchy tmux config (`theme`, `keys`, `ui`) so muscle memory carries over. Only `config.toml` is tracked — `~/.config/herdr/` also holds runtime state (`*.log`, `*.sock`, `session.json`, `.plugins.lock`, `release-notes.json`) that stays untracked since it lives outside this repo's `herdr/` package.
 
+## OmniWM config (`omniwm/`)
+
+OmniWM (macOS tiling WM) config. Only user-owned files are tracked: `settings.luau` and `shell/shell.luau`. Since `~/.config/omniwm/` is a real directory, stow links these files individually; app-generated files (`*.d.luau`, `shell/default/`, `shell/.luaurc`) stay untracked outside the repo.
+
 ## Platform notes
 
-- `aerospace/` is macOS-only (tiling WM). Harmless to stow on Linux.
+- `aerospace/` and `omniwm/` are macOS-only (tiling WMs). Harmless to stow on Linux.
 - `hypr/` and `waybar/` are Linux/Wayland-only.
 - `vim/` is stowed into `~/.config/vim`, not `~/.vim`.
 - On Ubuntu, `bat` is installed as `batcat`; `install.sh` creates a `~/.local/bin/bat` symlink automatically.
