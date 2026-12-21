@@ -60,6 +60,11 @@ return {
 
     require('telescope').setup {
       defaults = {
+        path_display = {
+          filename_first = {
+            reverse_directories = true,
+          },
+        },
         layout_strategy = 'horizontal',
         layout_config = {
           horizontal = {
@@ -79,6 +84,27 @@ return {
         },
       },
       pickers = {
+        live_grep = {
+          additional_args = function()
+            return {
+              '--hidden',
+              '--follow',
+              '-g',
+              '!.venv/',
+              '-g',
+              '!venv/',
+              '-g',
+              '!node_modules/',
+              '-g',
+              '!.git/',
+              '-g',
+              '!__pycache__/',
+            }
+          end,
+        },
+        git_files = {
+          previewer = false,
+        },
         find_files = {
           initial_mode = 'insert',
           find_command = {
@@ -89,6 +115,10 @@ return {
             '--follow',
             '-g',
             '!.venv/',
+            '-g',
+            '!venv/',
+            '-g',
+            '!node_modules/',
             '-g',
             '!.git/',
             '-g',
@@ -134,33 +164,10 @@ return {
           },
         },
       },
-      live_grep = {
-        additional_args = function()
-          return {
-            '--hidden',
-            '--no-ignore',
-            '--follow',
-            '-g',
-            '!.venv/',
-            '-g',
-            '!.git/',
-            '-g',
-            '!__pycache__/',
-          }
-        end,
-      },
-      path_display = {
-        filename_first = {
-          reverse_directories = true,
-        },
-      },
       extensions = {
         ['ui-select'] = {
           require('telescope.themes').get_dropdown(),
         },
-      },
-      git_files = {
-        previewer = false,
       },
     }
 

@@ -129,8 +129,8 @@ REQUIRED_PKGS_DEBIAN=(git stow zsh)
 
 # Packages available directly from the distro's repos with matching names.
 # Neovim is excluded from the Debian list: Debian/Ubuntu apt ships Neovim
-# 0.10.x, which predates the vim.hl module (added in 0.11) that this config
-# uses in lua/core/snippets.lua — install_neovim_debian() below pulls the
+# 0.10.x, but this config needs 0.12+ (nvim-treesitter's main branch and
+# tiny-cmdline) — install_neovim_debian() below pulls the
 # current upstream release instead. Arch's pacman tracks upstream closely
 # enough to use directly.
 OPTIONAL_PKGS_ARCH=(fzf ripgrep bat eza zoxide neovim lazygit github-cli zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
@@ -235,12 +235,12 @@ install_pyenv() {
   curl https://pyenv.run | bash
 }
 
-# Debian/Ubuntu apt ships Neovim 0.10.x. This config uses vim.hl (added in
-# 0.11), so on Debian we install the current upstream release binary instead
+# Debian/Ubuntu apt ships Neovim 0.10.x. This config needs 0.12+ (see
+# above), so on Debian we install the current upstream release binary instead
 # of relying on apt. Arch's pacman is close enough to upstream and is handled
 # via the normal package list above.
 NEOVIM_MIN_MAJOR=0
-NEOVIM_MIN_MINOR=11
+NEOVIM_MIN_MINOR=12
 
 install_neovim_debian() {
   [[ "$DISTRO" == "debian" ]] || return 0
@@ -251,10 +251,10 @@ install_neovim_debian() {
     major="${ver%%.*}"
     minor="$(echo "$ver" | cut -d. -f2)"
     if [[ "$major" -gt "$NEOVIM_MIN_MAJOR" || ("$major" -eq "$NEOVIM_MIN_MAJOR" && "$minor" -ge "$NEOVIM_MIN_MINOR") ]]; then
-      log "Neovim $ver already installed and >= 0.11 — skipping."
+      log "Neovim $ver already installed and >= 0.12 — skipping."
       return
     fi
-    warn "Neovim $ver is older than 0.11 (needed for vim.hl) — installing current release."
+    warn "Neovim $ver is older than 0.12 (needed for nvim-treesitter main and tiny-cmdline) — installing current release."
   fi
 
   confirm "Install current Neovim from upstream GitHub release (apt's is too old)?" || return 0

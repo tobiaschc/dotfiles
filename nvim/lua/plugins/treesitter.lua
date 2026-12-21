@@ -1,5 +1,6 @@
 return { -- Highlight, edit, and navigate code
   'nvim-treesitter/nvim-treesitter',
+  branch = 'main', -- the rewrite; needs Neovim 0.12+ and tree-sitter-cli
   lazy = false,
   build = ':TSUpdate',
   config = function()
@@ -38,10 +39,6 @@ return { -- Highlight, edit, and navigate code
     -- The main branch ignores ensure_installed in setup(); install() skips parsers already present
     require('nvim-treesitter').install(ensure_installed)
     vim.treesitter.language.add('json', { filetype = 'jsonc' })
-    -- Work around a Neovim 0.12 + nvim-treesitter markdown injection crash.
-    -- This only disables fenced-code injections inside markdown.
-    pcall(vim.treesitter.query.set, 'markdown', 'injections', '')
-    pcall(vim.treesitter.query.set, 'markdown_inline', 'injections', '')
 
     vim.api.nvim_create_autocmd('FileType', {
       callback = function(args)

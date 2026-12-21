@@ -156,7 +156,7 @@ vim.keymap.set('n', '<leader>dw', function()
 end, { desc = 'Diagnostics: warn+' })
 
 -- Save and load session
-vim.keymap.set('n', '<leader>ss', ':mksession! .session.vim<CR>', { noremap = true, silent = false })
+vim.keymap.set('n', '<leader>sS', ':mksession! .session.vim<CR>', { noremap = true, silent = false, desc = '[S]ave [S]ession' })
 vim.keymap.set('n', '<leader>sl', ':source .session.vim<CR>', { noremap = true, silent = false })
 
 -- Close fugitive windows with only ESC
