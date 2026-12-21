@@ -139,7 +139,7 @@ OPTIONAL_PKGS_DEBIAN=(fzf ripgrep bat eza zoxide lazygit gh zsh-autosuggestions 
 # macOS (Homebrew). ripgrep/fd are needed by Telescope, tree-sitter-cli and uv
 # by the Neovim treesitter parsers (jinja) and :JinjaPreview.
 REQUIRED_PKGS_MACOS=(git stow zsh)
-OPTIONAL_PKGS_MACOS=(neovim fzf ripgrep fd bat eza zoxide lazygit gh starship pyenv uv tree-sitter-cli zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
+OPTIONAL_PKGS_MACOS=(neovim fzf ripgrep fd git-delta bat eza zoxide lazygit gh starship pyenv uv tree-sitter-cli zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search)
 
 install_packages() {
   if [[ "$SKIP_PACKAGES" -eq 1 ]]; then
