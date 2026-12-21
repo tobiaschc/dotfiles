@@ -13,7 +13,8 @@ return {
         -- Visible line between splits
         highlights.WinSeparator = { fg = colors.polar_night.brightest }
         -- Follow the editor background instead of painting their own
-        for _, group in ipairs { 'TabLine', 'TabLineFill', 'TabLineSel', 'SignColumn' } do
+        local groups = { 'TabLine', 'TabLineFill', 'TabLineSel', 'SignColumn', 'NormalFloat', 'FloatBorder', 'FloatTitle' }
+        for _, group in ipairs(groups) do
           highlights[group] = vim.tbl_extend('force', highlights[group] or {}, { bg = 'NONE' })
         end
         -- No background behind inline diagnostics

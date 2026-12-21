@@ -38,7 +38,7 @@ Entry point: `nvim/init.lua` — loads core modules then sets up Lazy.nvim.
 - `lua/core/` — options, keymaps, snippets, and the theme switcher
 - `lua/plugins/` — one file per plugin spec (Lazy.nvim format)
 - `lua/themes/` — nord, ethereal, matteblack (all loaded; active one set at startup)
-- `lua/functions/` — small utility modules (git fugitive float, style helpers)
+- `lua/functions/` — small utility modules (style helpers)
 
 **Theme system:** Active theme is controlled by the `NVIM_THEME` env var (default: `nord`). At runtime use `:SwitchTheme [name]` or `<leader>sc` to pick interactively. Available themes: `nord`, `ethereal`, `matteblack`.
 

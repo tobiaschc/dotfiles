@@ -57,7 +57,6 @@ require('lazy').setup {
   require 'plugins.lsp_signature',
   require 'plugins.markdown',
   require 'plugins.ipynb',
-  require 'plugins.octo',
   require 'plugins.smear-cursor',
   require 'plugins.tiny-cmdline',
   require 'plugins.editing',

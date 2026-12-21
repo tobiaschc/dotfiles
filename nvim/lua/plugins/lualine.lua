@@ -117,7 +117,7 @@ return {
         lualine_z = {},
       },
       tabline = {},
-      extensions = { 'fugitive', 'neo-tree' },
+      extensions = { 'neo-tree' },
     }
   end,
 }

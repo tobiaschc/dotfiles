@@ -1,20 +1,5 @@
 return {
   {
-    -- Powerful Git integration for Vim
-    'tpope/vim-fugitive',
-    config = function()
-      require 'functions.gitfugitive-float'
-    end,
-    keys = {
-      { '<leader>gg', ':Gfloat<CR>', desc = '[G]it Float Tree' },
-      { '<leader>gd', ':Gvdiffsplit<CR>', desc = '[G]it Vertical Diff' },
-    },
-  },
-  {
-    -- GitHub integration for vim-fugitive
-    'tpope/vim-rhubarb',
-  },
-  {
     -- Adds git related signs to the gutter, as well as utilities for managing changes
     'lewis6991/gitsigns.nvim',
     opts = {
