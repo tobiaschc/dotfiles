@@ -27,7 +27,6 @@ vim.o.shiftwidth = 4 -- the number of spaces inserted for each indentation
 vim.o.tabstop = 4 -- insert n spaces for a tab
 vim.o.softtabstop = 4 -- Number of spaces that a tab counts for while performing editing operations
 vim.o.expandtab = true -- convert tabs to spaces
-vim.o.cursorline = false -- highlight the current line
 vim.o.splitbelow = true -- force all horizontal splits to go below current window
 vim.o.splitright = true -- force all vertical splits to go to the right of current window
 vim.o.swapfile = false -- creates a swapfile
@@ -36,7 +35,7 @@ vim.o.showmode = false -- we don't need to see things like -- INSERT -- anymore
 vim.o.showtabline = 1 -- show if there are at least two tabs
 vim.o.backspace = 'indent,eol,start' -- allow backspace on
 vim.o.pumheight = 10 -- pop up menu height
-vim.o.conceallevel = 0 -- so that `` is visible in markdown files
+vim.o.conceallevel = 0 -- show everything, e.g. quotes in JSON (render-markdown overrides this in markdown)
 vim.o.fileencoding = 'utf-8' -- the encoding written to a file
 vim.o.cmdheight = 0 -- hidden; tiny-cmdline shows the cmdline as a floating window
 vim.o.autoindent = true -- copy indent from current line when starting new one
@@ -47,4 +46,8 @@ vim.o.foldlevelstart = 99 -- open files fully unfolded
 vim.opt.shortmess:append 'c' -- don't give |ins-completion-menu| messages
 vim.opt.iskeyword:append '-' -- hyphenated words recognized by searches
 vim.opt.formatoptions:remove { 'c', 'r', 'o' } -- don't insert the current comment leader automatically for auto-wrapping comments using 'textwidth', hitting <Enter> in insert mode, or hitting 'o' or 'O' in normal mode.
-vim.opt.conceallevel = 1
+vim.o.winborder = 'rounded' -- default border for floating windows
+if vim.fn.executable 'rg' == 1 then
+  vim.o.grepprg = 'rg --vimgrep --smart-case --hidden --glob=!.git/' -- :grep searches hidden files but respects .gitignore
+  vim.o.grepformat = '%f:%l:%c:%m'
+end

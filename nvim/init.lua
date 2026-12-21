@@ -1,6 +1,7 @@
 require 'core.keymaps'
 require 'core.options'
 require 'core.snippets'
+require 'core.autocmds'
 
 -- Install package manager
 local lazypath = vim.fn.stdpath 'data' .. '/lazy/lazy.nvim'
@@ -57,9 +58,9 @@ require('lazy').setup {
   require 'plugins.markdown',
   require 'plugins.ipynb',
   require 'plugins.octo',
-  require 'plugins.obsidian',
   require 'plugins.smear-cursor',
   require 'plugins.tiny-cmdline',
+  require 'plugins.editing',
 }
 
 -- Apply the initial theme after plugins initialize

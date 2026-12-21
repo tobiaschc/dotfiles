@@ -96,8 +96,9 @@ return {
         --        
         section_separators = { left = '', right = '' },
         component_separators = { left = '', right = '' },
-        disabled_filetypes = { 'alpha', 'neo-tree', 'Avante' },
+        disabled_filetypes = { 'alpha' }, -- with globalstatus, a disabled filetype blanks the only statusline
         always_divide_middle = true,
+        globalstatus = true, -- one statusline for the whole screen (laststatus = 3)
       },
       sections = {
         lualine_a = { mode },
@@ -116,7 +117,7 @@ return {
         lualine_z = {},
       },
       tabline = {},
-      extensions = { 'fugitive' },
+      extensions = { 'fugitive', 'neo-tree' },
     }
   end,
 }

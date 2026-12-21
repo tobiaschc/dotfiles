@@ -28,6 +28,9 @@ return {
 
     -- Allows extra capabilities provided by nvim-cmp
     'hrsh7th/cmp-nvim-lsp',
+
+    -- JSON schemas (package.json, tsconfig.json, ...) for jsonls
+    'b0o/SchemaStore.nvim',
   },
   config = function()
     vim.api.nvim_create_autocmd('LspAttach', {
@@ -194,7 +197,14 @@ return {
         },
       },
       ruff = {},
-      jsonls = {},
+      jsonls = {
+        settings = {
+          json = {
+            schemas = require('schemastore').json.schemas(),
+            validate = { enable = true },
+          },
+        },
+      },
       sqlls = {},
       terraformls = {},
       yamlls = {},

@@ -1,15 +1,28 @@
 return {
-  'shaunsingh/nord.nvim',
+  'gbprod/nord.nvim',
   lazy = true,
   priority = 1000,
   config = function()
-    -- Example config in lua
-    vim.g.nord_contrast = true
-    vim.g.nord_borders = false
-    vim.g.nord_disable_background = true
-    vim.g.nord_italic = false
-    vim.g.nord_uniform_diff_background = true
-    vim.g.nord_bold = false
+    require('nord').setup {
+      transparent = true, -- use the terminal's (darker) background
+      styles = {
+        comments = { italic = false },
+        bufferline = { modified = { italic = false } },
+      },
+      on_highlights = function(highlights, colors)
+        -- Visible line between splits
+        highlights.WinSeparator = { fg = colors.polar_night.brightest }
+        -- Follow the editor background instead of painting their own
+        for _, group in ipairs { 'TabLine', 'TabLineFill', 'TabLineSel', 'SignColumn' } do
+          highlights[group] = vim.tbl_extend('force', highlights[group] or {}, { bg = 'NONE' })
+        end
+        -- No background behind inline diagnostics
+        for _, level in ipairs { 'Error', 'Warn', 'Info', 'Hint' } do
+          local group = 'DiagnosticVirtualText' .. level
+          highlights[group] = vim.tbl_extend('force', highlights[group] or {}, { bg = 'NONE' })
+        end
+      end,
+    }
 
     -- Colorscheme is applied by the theme switcher
 
