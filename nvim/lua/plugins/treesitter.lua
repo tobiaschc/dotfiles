@@ -34,12 +34,9 @@ return { -- Highlight, edit, and navigate code
       'jinja_inline',
     }
 
-    require('nvim-treesitter').setup {
-      ensure_installed = ensure_installed,
-      auto_install = true,
-      highlight = { enable = true },
-      indent = { enable = true },
-    }
+    require('nvim-treesitter').setup()
+    -- The main branch ignores ensure_installed in setup(); install() skips parsers already present
+    require('nvim-treesitter').install(ensure_installed)
     vim.treesitter.language.add('json', { filetype = 'jsonc' })
     -- Work around a Neovim 0.12 + nvim-treesitter markdown injection crash.
     -- This only disables fenced-code injections inside markdown.
