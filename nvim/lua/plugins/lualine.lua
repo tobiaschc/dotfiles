@@ -1,6 +1,9 @@
 -- Set lualine as statusline
 return {
   'nvim-lualine/lualine.nvim',
+  dependencies = {
+    { 'SmiteshP/nvim-navic', opts = { lsp = { auto_attach = true }, depth_limit = 8, highlight = true } },
+  },
   config = function()
     -- Adapted from: https://github.com/nvim-lualine/lualine.nvim/blob/master/lua/lualine/themes/onedark.lua
     -- local colors = {
@@ -56,6 +59,16 @@ return {
       return vim.fn.winwidth(0) > 100
     end
 
+    -- Breadcrumb of the current symbol / YAML key path, from the LSP
+    local breadcrumb = {
+      function()
+        return require('nvim-navic').get_location()
+      end,
+      cond = function()
+        return require('nvim-navic').is_available()
+      end,
+    }
+
     local diagnostics = {
       'diagnostics',
       sources = { 'nvim_diagnostic' },
@@ -89,7 +102,7 @@ return {
       sections = {
         lualine_a = { mode },
         lualine_b = { 'branch' },
-        lualine_c = { filename },
+        lualine_c = { filename, breadcrumb },
         lualine_x = { diagnostics, diff, { 'encoding', cond = hide_in_width }, { 'filetype', cond = hide_in_width } },
         lualine_y = { 'location' },
         lualine_z = { 'progress' },

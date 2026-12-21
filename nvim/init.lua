@@ -58,6 +58,8 @@ require('lazy').setup {
   require 'plugins.ipynb',
   require 'plugins.octo',
   require 'plugins.obsidian',
+  require 'plugins.smear-cursor',
+  require 'plugins.tiny-cmdline',
 }
 
 -- Apply the initial theme after plugins initialize

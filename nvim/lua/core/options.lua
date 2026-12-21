@@ -38,8 +38,12 @@ vim.o.backspace = 'indent,eol,start' -- allow backspace on
 vim.o.pumheight = 10 -- pop up menu height
 vim.o.conceallevel = 0 -- so that `` is visible in markdown files
 vim.o.fileencoding = 'utf-8' -- the encoding written to a file
-vim.o.cmdheight = 1 -- more space in the neovim command line for displaying messages
+vim.o.cmdheight = 0 -- hidden; tiny-cmdline shows the cmdline as a floating window
 vim.o.autoindent = true -- copy indent from current line when starting new one
+vim.o.foldmethod = 'expr'
+vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()' -- fold by syntax tree (zc/zo/zM/zR)
+vim.o.foldtext = '' -- keep the folded line's syntax highlighting
+vim.o.foldlevelstart = 99 -- open files fully unfolded
 vim.opt.shortmess:append 'c' -- don't give |ins-completion-menu| messages
 vim.opt.iskeyword:append '-' -- hyphenated words recognized by searches
 vim.opt.formatoptions:remove { 'c', 'r', 'o' } -- don't insert the current comment leader automatically for auto-wrapping comments using 'textwidth', hitting <Enter> in insert mode, or hitting 'o' or 'O' in normal mode.
